@@ -4,15 +4,13 @@
 
 Name:       %{?scl_prefix}nodejs-aws-sign
 Version:    0.3.0
-Release:    3%{?dist}
+Release:    4%{?dist}
 Summary:    AWS signing for Node.js
 # Apache 2.0 License added upstream, will appear in next release
 # https://github.com/mikeal/aws-sign/blob/master/LICENSE
 License:    ASL 2.0
-Group:      Development/Libraries
 URL:        https://github.com/mikeal/aws-sign
 Source0:    http://registry.npmjs.org/aws-sign/-/aws-sign-%{version}.tgz
-BuildRoot:  %{_tmppath}/%{pkg_name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildArch:  noarch
 ExclusiveArch: %{nodejs_arches} noarch
 
@@ -28,21 +26,20 @@ Simple module to calculate Authorization header for Amazon AWS REST requests.
 #nothing to do
 
 %install
-rm -rf %{buildroot}
-
 mkdir -p %{buildroot}%{nodejs_sitelib}/aws-sign
 cp -pr index.js package.json %{buildroot}%{nodejs_sitelib}/aws-sign
 
 %nodejs_symlink_deps
 
-%clean
-rm -rf %{buildroot}
-
 %files
 %defattr(-,root,root,-)
 %{nodejs_sitelib}/aws-sign
+%doc README.md LICENSE
 
 %changelog
+* Thu Jun 09 2016 Zuzana Svetlikova <zsvetlik@redhat.com> - 0.3.0-4
+- Resolves: rhbz#1334856 , fixes wrong license
+
 * Sun Feb 14 2016 Zuzana Svetlikova <zsvetlik@redhat.com> - 0.3.0-3
 - rebuilt
 
